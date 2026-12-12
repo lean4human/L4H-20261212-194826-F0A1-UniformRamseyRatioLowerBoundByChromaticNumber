@@ -31,8 +31,8 @@
         "locator": "Erdős Problems, no. 87, second question, equivalent to UC San Diego Ramsey Theory problem 13. Historical source: Erdős, 1995, Section II, item 15, printed p. 179.",
         "path": "README.md",
         "prior_credit": "Paul Erdős proposed the historical ratio question. The UC San Diego collection gives the uniform constant formulation for all chromatic numbers, and Thomas F. Bloom's index gives the equivalent version for sufficiently large chromatic numbers.",
-        "revision": "bf515eb46f9322883830825ca9dfb799a57afc17",
-        "sha256": "0cca332b983e6dd30f19ea7b347eb02b5fcb354fde1bbdf11b15c273ed0d3720"
+        "revision": "fbebcab264e9f34fd1c36aa8de1b2a7f69f2941d",
+        "sha256": "6ddf0f94f39f18151d4f89b99fc50e37673f4c9540d444cab3e3c07ce141af72"
       },
       "state": "preparing",
       "target_digest": "86b25d68cb0c64e52b5881991135bcc2e7caf3ed30618a8f99f1629082abb4dc"
