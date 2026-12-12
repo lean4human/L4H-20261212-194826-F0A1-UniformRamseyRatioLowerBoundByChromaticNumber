@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-194826-F0A1-UniformRamseyRatioLowerBoundByChromaticNumber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist a real constant $c>0$ and a positive integer $k_0$ such that for every positive integer $k\\ge k_0$ and every finite simple graph $G$ with $\\chi(G)=k$, the following inequality holds?\n$$\nR(G)>cR(k)\n$$",
+          "title": "Uniform ratio lower bound for diagonal Ramsey numbers by chromatic number",
+          "value": "Asks whether the Ramsey number of a graph always retains a fixed positive fraction of that of the clique of the same large chromatic number."
+        },
+        "zh": {
+          "statement": "是否存在实常数 $c>0$ 和正整数 $k_0$，使得对每个正整数 $k\\ge k_0$ 以及每个满足 $\\chi(G)=k$ 的有限简单图 $G$，都有\n$$\nR(G)>cR(k)\n$$\n成立？",
+          "title": "按色数比较对角 Ramsey 数的一致常数下界",
+          "value": "询问色数充分大时，任一有限图的 Ramsey 数是否至少占同色数完全图 Ramsey 数的一个固定正比例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős Problems, no. 87, second question, equivalent to UC San Diego Ramsey Theory problem 13. Historical source: Erdős, 1995, Section II, item 15, printed p. 179.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proposed the historical ratio question. The UC San Diego collection gives the uniform constant formulation for all chromatic numbers, and Thomas F. Bloom's index gives the equivalent version for sufficiently large chromatic numbers.",
+        "revision": "bf515eb46f9322883830825ca9dfb799a57afc17",
+        "sha256": "0cca332b983e6dd30f19ea7b347eb02b5fcb354fde1bbdf11b15c273ed0d3720"
+      },
+      "state": "preparing",
+      "target_digest": "86b25d68cb0c64e52b5881991135bcc2e7caf3ed30618a8f99f1629082abb4dc"
+    }
+  }
 }
