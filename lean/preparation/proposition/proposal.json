@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a real constant $c>0$",
+      "id": "positive-uniform-constant",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a positive integer $k_0$ such that for every positive integer $k\\ge k_0$",
+      "id": "sufficiently-large-chromatic-numbers",
+      "lean_fragment": "∃ k₀ : ℕ, 0 < k₀ ∧ ∀ k : ℕ, k₀ ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every finite simple graph $G$ with $\\chi(G)=k$",
+      "id": "all-finite-simple-graphs",
+      "lean_fragment": "∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n        G.chromaticNumber = (k : ℕ∞) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $R(G)$ for the least $N$ such that every red–blue edge colouring of the complete graph $K_N$ contains a monochromatic subgraph isomorphic to $G$. Copies are ordinary subgraphs.",
+      "id": "diagonal-graph-ramsey-number",
+      "lean_fragment": "private noncomputable def erdos87Ramsey {V : Type} [Fintype V]\n    (G : SimpleGraph V) : ℕ :=\n  sInf { n : ℕ | ∀ C : SimpleGraph (Fin n), G.IsContained C ∨ G.IsContained Cᶜ }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the complete graph $K_k$ on $k$ vertices, set $R(k)=R(K_k)$.",
+      "id": "diagonal-clique-ramsey-number",
+      "lean_fragment": "erdos87Ramsey (SimpleGraph.completeGraph (Fin k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nR(G)>cR(k)\n$$",
+      "id": "strict-ramsey-inequality",
+      "lean_fragment": "(erdos87Ramsey G : ℝ) >\n          c * (erdos87Ramsey (SimpleGraph.completeGraph (Fin k)) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fbebcab264e9f34fd1c36aa8de1b2a7f69f2941d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement specifies one positive constant and one threshold that apply to every finite simple graph of sufficiently large chromatic number. It defines the Ramsey number by requiring a copy in either colour of every red and blue edge colouring.",
+      "credit": "Paul Erdős posed the historical ratio question. The UC San Diego collection records the uniform bound for all positive chromatic numbers, and Thomas F. Bloom records the equivalent formulation for sufficiently large chromatic numbers. Ralph J. Faudree and Brendan D. McKay established the pentagonal wheel example for the older conjecture.",
+      "motivation": "Graphs of high chromatic number require many colours for proper vertex colouring. The question asks whether their two-colour Ramsey numbers always exceed a fixed positive fraction of the Ramsey number of a complete graph with the same chromatic number.",
+      "statement": "Do there exist a real constant $c>0$ and a positive integer $k_0$ such that for every positive integer $k\\ge k_0$ and every finite simple graph $G$ with $\\chi(G)=k$, the following inequality holds?\n$$\nR(G)>cR(k)\n$$",
+      "title": "Uniform ratio lower bound for diagonal Ramsey numbers by chromatic number"
+    },
+    "zh": {
+      "contribution": "Lean 题面要求同一个正常数和同一个门槛适用于所有色数达到门槛的有限简单图。二色拉姆齐数是使完全图的每种红蓝边染色都含有与所考察图同构的单色子图的最小顶点数。",
+      "credit": "保罗·埃尔德什提出了历史上的比值问题。加州大学圣迭戈分校的问题集给出适用于所有正色数的统一下界，托马斯·布卢姆的索引给出色数充分大时的等价表述。拉尔夫·福德里和布伦丹·麦凯确定了五边形轮图的拉姆齐数，为较早的猜想提供了反例。",
+      "motivation": "色数高的图需要许多颜色才能给相邻顶点着不同的颜色。这个问题问，仅凭色数能否保证图的二色拉姆齐数占同色数完全图拉姆齐数的一个固定正比例。",
+      "statement": "是否存在实常数 $c>0$ 和正整数 $k_0$，使得对每个正整数 $k\\ge k_0$ 以及每个满足 $\\chi(G)=k$ 的有限简单图 $G$，都有\n$$\nR(G)>cR(k)\n$$\n成立？",
+      "title": "按色数比较对角 Ramsey 数的一致常数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-194826-F0A1-UniformRamseyRatioLowerBoundByChromaticNumber",
+  "review_scope": {
+    "boundary_cases": "A positive threshold excludes chromatic number zero and includes its initial value. To extend the statement to every positive k, a smaller positive constant covers the finitely many omitted k using the bound R(G) ≥ 1 for nonempty G.",
+    "correspondence": {
+      "conclusion": "The graph’s diagonal Ramsey number is strictly greater than the common real constant times the diagonal Ramsey number of the clique on k vertices.",
+      "correspondence": "The Lean natural threshold expresses eventuality on the natural numbers. The finite vertex type and exact chromatic-number equality implement the graph domain, and the two casts into the reals express the strict product inequality.",
+      "definitions": "The graph Ramsey number is the least complete host size forcing an ordinary copy of the same graph in either colour of every red and blue edge colouring. The clique Ramsey number applies this definition to the complete graph on k vertices.",
+      "hypotheses": "One strictly positive real constant and one positive natural threshold are chosen before every natural k at or above the threshold and every finite simple graph of chromatic number exactly k.",
+      "reviewer": "site-review-VdpRHBW_1WxOd2sE628RBJwT2mVnwt42kPBrh6Zhx0w",
+      "scope": "The modern second question has a fixed positive ratio. Erdős’s preceding exponential-factor question and the earlier coefficient-one conjecture are separate assertions.",
+      "source_statement": "The frozen statement formalizes the second question of Thomas F. Bloom’s Erdős Problems 87 and the equivalent ratio bound in UC San Diego Ramsey Theory problem 13. Erdős’s 1995 print provides the historical ratio question and prints the limit subscript as n → 0."
+    },
+    "dependencies": "The source comparison uses the journal facsimile and the two modern primary statements. The static Lean comparison uses Mathlib’s graph-copy, simple-complement, chromatic-number, and natural-infimum definitions, and the pinned Formal Conjectures declaration and its Ramsey definitions.",
+    "domains": "The constant is real, the threshold and tested chromatic numbers are positive naturals, the graph is simple and finite, and candidate host sizes are natural numbers. A graph on Fin n and its complement encode the two colours of the complete host.",
+    "nonvacuity": "A clique gives an eligible graph for every positive k. The finite Ramsey theorem applied to a clique of the graph’s order makes the natural infimum a minimum, and every clique Ramsey number used as a denominator is positive.",
+    "preparer": "site-publication-fbebcab264e9f34fd1c36aa8de1b2a7f69f2941d",
+    "reviewer": "site-review-VdpRHBW_1WxOd2sE628RBJwT2mVnwt42kPBrh6Zhx0w",
+    "source_sha256": "6ddf0f94f39f18151d4f89b99fc50e37673f4c9540d444cab3e3c07ce141af72",
+    "target_digest": "86b25d68cb0c64e52b5881991135bcc2e7caf3ed30618a8f99f1629082abb4dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős Problems, no. 87, second question, equivalent to UC San Diego Ramsey Theory problem 13. Historical source: Erdős, 1995, Section II, item 15, printed p. 179.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proposed the historical ratio question. The UC San Diego collection gives the uniform constant formulation for all chromatic numbers, and Thomas F. Bloom's index gives the equivalent version for sufficiently large chromatic numbers.",
+    "revision": "fbebcab264e9f34fd1c36aa8de1b2a7f69f2941d",
+    "sha256": "6ddf0f94f39f18151d4f89b99fc50e37673f4c9540d444cab3e3c07ce141af72"
+  },
+  "source_digest": "6ddf0f94f39f18151d4f89b99fc50e37673f4c9540d444cab3e3c07ce141af72",
+  "sources": {
+    "README.md": {
+      "sha256": "6ddf0f94f39f18151d4f89b99fc50e37673f4c9540d444cab3e3c07ce141af72"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A graph on Fin n represents the red edges and its complement the blue edges. -/\nprivate noncomputable def erdos87Ramsey {V : Type} [Fintype V]\n    (G : SimpleGraph V) : ℕ :=\n  sInf { n : ℕ | ∀ C : SimpleGraph (Fin n), G.IsContained C ∨ G.IsContained Cᶜ }\n\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧\n    ∃ k₀ : ℕ, 0 < k₀ ∧ ∀ k : ℕ, k₀ ≤ k →\n      ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n        G.chromaticNumber = (k : ℕ∞) →\n        (erdos87Ramsey G : ℝ) >\n          c * (erdos87Ramsey (SimpleGraph.completeGraph (Fin k)) : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "86b25d68cb0c64e52b5881991135bcc2e7caf3ed30618a8f99f1629082abb4dc"
+  },
+  "target_id": "proposition"
+}
