@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The value c = 0 is inadmissible, and the complete-graph cases force any admissible witness to satisfy c < 1.",
+      "clause": "positive-uniform-constant",
+      "conclusion": "A single positive c must serve in the strict comparison for every permitted k and G.",
+      "definitions": "Lean takes c in the real numbers and multiplies it by the real cast of the diagonal clique Ramsey number.",
+      "dependencies": "The clause uses real order and multiplication and requires a positive finite clique Ramsey number for the equivalent ratio reading.",
+      "hypotheses": "The conjunct 0 < c imposes strict positivity on the common constant.",
+      "nonvacuity": "The complete graph on k vertices has chromatic number k for every k at or above the threshold, so the common witness is tested on actual graphs.",
+      "quantifiers": "The existential quantifier over c precedes the threshold and every choice of k, vertex type, and graph.",
+      "scope_and_credit": "The phrase “some c > 0” in Bloom’s second question and the positive epsilon in UC San Diego problem 13 specify this uniform constant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A threshold furnished by eventuality on the natural numbers can be replaced by its maximum with one.",
+      "clause": "sufficiently-large-chromatic-numbers",
+      "conclusion": "The same inequality is required at each k ≥ k₀, including the threshold itself.",
+      "definitions": "The statement at sufficiently large positive chromatic numbers means that it holds for all natural numbers at or above one positive threshold.",
+      "dependencies": "Eventuality at atTop on the natural numbers is equivalent to holding on an interval from some natural lower bound upward.",
+      "hypotheses": "The conjunct 0 < k₀ and the inequality k₀ ≤ k make every tested k positive.",
+      "nonvacuity": "The unbounded set of k above any fixed threshold has a complete-graph example of chromatic number k at each member.",
+      "quantifiers": "Lean chooses one natural threshold k₀ after c and then ranges over every natural k with k₀ ≤ k.",
+      "scope_and_credit": "The explicit threshold implements Bloom’s phrase “for all large k” and the atTop filter in the pinned Formal Conjectures statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph on zero vertices has chromatic number zero, and disconnected graphs and graphs with isolated vertices remain in the domain when their chromatic number is k.",
+      "clause": "all-finite-simple-graphs",
+      "conclusion": "Every graph satisfying that equality is subject to the same Ramsey inequality.",
+      "definitions": "The Mathlib chromatic number is the least number of colours needed for a proper vertex colouring when a finite colouring exists, and the coercion of k places the equality in the extended naturals.",
+      "dependencies": "A vertex bijection preserves proper colourings and transports each injective homomorphism, so relabelling preserves both numbers in the statement.",
+      "hypotheses": "The Fintype instance supplies finiteness, and the equality selects precisely the graphs with chromatic number k.",
+      "nonvacuity": "The complete graph on Fin k witnesses the chromatic-number hypothesis, and arbitrary finite simple graphs can be represented on a finite vertex type by relabelling.",
+      "quantifiers": "For each qualifying k, Lean quantifies over every finite vertex type and every simple graph on it before testing the chromatic-number equality.",
+      "scope_and_credit": "Bloom’s second question explicitly says “for every graph” with chromatic number k, and the UC San Diego formulation uses the same graph domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Containment preserves edges while allowing extra edges among the image vertices, including edges incident with images of isolated vertices. When G has a vertex, n = 0 cannot qualify.",
+      "clause": "diagonal-graph-ramsey-number",
+      "conclusion": "The natural infimum is the least size at which every colouring has a red or a blue copy of G.",
+      "definitions": "The edges of C are red, and its simple-graph complement gives exactly the blue edges on distinct vertex pairs. IsContained asserts the existence of an injective graph homomorphism, which supplies an ordinary subgraph copy.",
+      "dependencies": "The Mathlib definitions of Copy, IsContained, and simple-graph complement give the containment and colour semantics. For a nonempty subset of the naturals, sInf is attained and is its minimum.",
+      "hypotheses": "The host is the complete graph on n vertices with its edges partitioned by C and its complement, and the same graph G is sought in either colour.",
+      "nonvacuity": "If G has m vertices, any host size that guarantees a monochromatic clique on m vertices also guarantees a monochromatic copy of G. The finite Ramsey theorem therefore gives a member of the defining set.",
+      "quantifiers": "For each finite G, the defining predicate quantifies over every simple graph C on Fin n at each candidate natural n.",
+      "scope_and_credit": "This is the case G = H of the two-graph definition given by UC San Diego, and it gives the same disjunction as the pinned Formal Conjectures diagonal graph Ramsey number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the clique Ramsey number is one, and in general an injective copy of the k-vertex clique requires at least k host vertices.",
+      "clause": "diagonal-clique-ramsey-number",
+      "conclusion": "This term is the diagonal Ramsey number of the complete graph on k vertices, which the modern sources denote by R(k) or r(k).",
+      "definitions": "SimpleGraph.completeGraph (Fin k) has all edges between distinct vertices and is fed into the same symmetric two-colour Ramsey definition as G.",
+      "dependencies": "The pinned upstream definitions expand diagonalRamsey k to the two-colour graph Ramsey number with K_k in both colours.",
+      "hypotheses": "The threshold makes k positive, so the complete graph in this term has at least one vertex.",
+      "nonvacuity": "The finite Ramsey theorem gives a finite value for every k, and R(k) ≥ k makes each denominator at a relevant k positive.",
+      "quantifiers": "The complete graph used on the right is determined by the same k as the chromatic-number hypothesis.",
+      "scope_and_credit": "Erdős’s printed equation (18) spells out the clique denominator as r(K(n), K(n)), and UC San Diego uses r(k) for the diagonal clique case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the proposed bound fails the comparison. For 1 ≤ k < k₀, the inequality follows after shrinking the constant to at most one divided by twice the largest clique Ramsey number in that finite range.",
+      "clause": "strict-ramsey-inequality",
+      "conclusion": "The comparison is strictly R(G) > c R(k), which is equivalent to R(G) divided by R(k) being strictly greater than c because R(k) is positive.",
+      "definitions": "Lean casts both natural Ramsey numbers to reals, so its right-hand side is the real product of c and the clique Ramsey number.",
+      "dependencies": "Positive denominators permit multiplication and division without changing the strict inequality, and finiteness of the exceptional range permits one smaller positive constant.",
+      "hypotheses": "The hypotheses are positivity of c, the positive threshold, and equality of the finite graph’s chromatic number to k.",
+      "nonvacuity": "The ratio is defined for every tested graph. The clique example gives ratio one, and every positive-chromatic graph has Ramsey number at least one.",
+      "quantifiers": "The strict inequality follows the common choice of c and k₀ and every eligible choice of k and G.",
+      "scope_and_credit": "Bloom states the strict product form and UC San Diego problem 13 states the strict ratio form. Faudree and McKay’s four-chromatic wheel gives ratio seventeen eighteenths and refutes the older universal coefficient-one bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bc5174ee6735b00081f0ed656b362f9baddc246775b64a4e583e1f5d4e7331a3",
+  "repository": "lean4human/L4H-20261212-194826-F0A1-UniformRamseyRatioLowerBoundByChromaticNumber",
+  "reviewer_operation": "site-review-VdpRHBW_1WxOd2sE628RBJwT2mVnwt42kPBrh6Zhx0w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal facsimile in Erdős’s 1995 paper, Section II, item 15, printed page 179 and PDF page 15, visibly prints n → 0 below the limit in the display after “and perhaps even.” The frozen historical note records that printing. Bloom’s E87 second question explicitly asks for one c > 0, all sufficiently large k, and every graph of chromatic number k, with the strict comparison R(G) > cR(k). UC San Diego Ramsey Theory problem 13 states that the ratio exceeds one positive constant for all graphs of each positive chromatic number. The UC San Diego bound yields Bloom’s eventual bound with threshold one. Conversely, let M be the maximum of one and the finitely many clique Ramsey numbers for 1 ≤ k < k₀. With c′ = min(c, 1/(2M)), each omitted nonempty graph has R(G) ≥ 1 > c′R(k), while the given eventual bound gives R(G) > c′R(k) for each k ≥ k₀. The positive-denominator ratio and product comparisons are therefore equivalent with the stated quantifiers. The pinned Formal Conjectures declaration erdos_87.parts.ii at commit 9bc65daced6ad17f08f3fada894af359ce75c38b expresses the same eventual statement and uses the same symmetric graph and clique Ramsey definitions. The external Erdős problem database records E87 as open with a status date of August 31, 2025. The pentagonal wheel result of Faudree and McKay, Theorem 1 on printed page 24, concerns the earlier coefficient-one conjecture.",
+  "source_digest": "6ddf0f94f39f18151d4f89b99fc50e37673f4c9540d444cab3e3c07ce141af72",
+  "target_id": "proposition"
+}
