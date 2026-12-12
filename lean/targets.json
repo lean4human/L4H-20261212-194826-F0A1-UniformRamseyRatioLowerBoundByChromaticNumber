@@ -24,6 +24,30 @@
           "value": "询问色数充分大时，任一有限图的 Ramsey 数是否至少占同色数完全图 Ramsey 数的一个固定正比例。"
         }
       },
+      "review": {
+        "boundary_cases": "A positive threshold excludes chromatic number zero and includes its initial value. To extend the statement to every positive k, a smaller positive constant covers the finitely many omitted k using the bound R(G) ≥ 1 for nonempty G.",
+        "correspondence": {
+          "conclusion": "The graph’s diagonal Ramsey number is strictly greater than the common real constant times the diagonal Ramsey number of the clique on k vertices.",
+          "correspondence": "The Lean natural threshold expresses eventuality on the natural numbers. The finite vertex type and exact chromatic-number equality implement the graph domain, and the two casts into the reals express the strict product inequality.",
+          "definitions": "The graph Ramsey number is the least complete host size forcing an ordinary copy of the same graph in either colour of every red and blue edge colouring. The clique Ramsey number applies this definition to the complete graph on k vertices.",
+          "hypotheses": "One strictly positive real constant and one positive natural threshold are chosen before every natural k at or above the threshold and every finite simple graph of chromatic number exactly k.",
+          "reviewer": "site-review-VdpRHBW_1WxOd2sE628RBJwT2mVnwt42kPBrh6Zhx0w",
+          "scope": "The modern second question has a fixed positive ratio. Erdős’s preceding exponential-factor question and the earlier coefficient-one conjecture are separate assertions.",
+          "source_statement": "The frozen statement formalizes the second question of Thomas F. Bloom’s Erdős Problems 87 and the equivalent ratio bound in UC San Diego Ramsey Theory problem 13. Erdős’s 1995 print provides the historical ratio question and prints the limit subscript as n → 0."
+        },
+        "dependencies": "The source comparison uses the journal facsimile and the two modern primary statements. The static Lean comparison uses Mathlib’s graph-copy, simple-complement, chromatic-number, and natural-infimum definitions, and the pinned Formal Conjectures declaration and its Ramsey definitions.",
+        "domains": "The constant is real, the threshold and tested chromatic numbers are positive naturals, the graph is simple and finite, and candidate host sizes are natural numbers. A graph on Fin n and its complement encode the two colours of the complete host.",
+        "evidence": {
+          "audit_sha256": "0e6696461f150efc3559a20ebc81dae9ec0383b9d2e160e28fabdf0b43e1a7fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bc5174ee6735b00081f0ed656b362f9baddc246775b64a4e583e1f5d4e7331a3"
+        },
+        "nonvacuity": "A clique gives an eligible graph for every positive k. The finite Ramsey theorem applied to a clique of the graph’s order makes the natural infimum a minimum, and every clique Ramsey number used as a denominator is positive.",
+        "preparer": "site-publication-fbebcab264e9f34fd1c36aa8de1b2a7f69f2941d",
+        "reviewer": "site-review-VdpRHBW_1WxOd2sE628RBJwT2mVnwt42kPBrh6Zhx0w",
+        "source_sha256": "6ddf0f94f39f18151d4f89b99fc50e37673f4c9540d444cab3e3c07ce141af72",
+        "target_digest": "86b25d68cb0c64e52b5881991135bcc2e7caf3ed30618a8f99f1629082abb4dc"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "fbebcab264e9f34fd1c36aa8de1b2a7f69f2941d",
         "sha256": "6ddf0f94f39f18151d4f89b99fc50e37673f4c9540d444cab3e3c07ce141af72"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "86b25d68cb0c64e52b5881991135bcc2e7caf3ed30618a8f99f1629082abb4dc"
     }
   }
